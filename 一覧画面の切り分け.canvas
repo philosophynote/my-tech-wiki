@@ -1,0 +1,144 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "x": 900,
+      "y": 0,
+      "width": 462,
+      "height": 232,
+      "type": "text",
+      "color": "2",
+      "text": "## 請求書一覧が遅い\n\n表示件数を **10件 → 100件** に変える。\n\n1リクエスト分のログで、SQLの回数と1回あたりの実行時間を比べる。\n\n[[README|記事一覧に戻る]]"
+    },
+    {
+      "id": "lazy",
+      "type": "file",
+      "x": 0,
+      "y": 382,
+      "width": 462,
+      "height": 274,
+      "color": "6",
+      "file": "遅延評価.md",
+      "subpath": "#結果を使うまで計算を待つ"
+    },
+    {
+      "id": "issue",
+      "type": "file",
+      "x": 600,
+      "y": 382,
+      "width": 462,
+      "height": 274,
+      "color": "1",
+      "file": "N+1問題.md",
+      "subpath": "#顧客名を1列追加したら、SQLが101回に増えた"
+    },
+    {
+      "id": "slow",
+      "type": "file",
+      "x": 1200,
+      "y": 382,
+      "width": 462,
+      "height": 274,
+      "color": "5",
+      "file": "スロークエリログ.md",
+      "subpath": "#画面が遅いのにログが空なのはなぜか"
+    },
+    {
+      "id": "eager",
+      "type": "file",
+      "x": 600,
+      "y": 818,
+      "width": 462,
+      "height": 274,
+      "color": "4",
+      "file": "関連の事前読み込み.md",
+      "subpath": "#100件の顧客をまとめて取得する"
+    },
+    {
+      "id": "plan",
+      "type": "file",
+      "x": 1200,
+      "y": 818,
+      "width": 462,
+      "height": 274,
+      "color": "5",
+      "file": "クエリ実行計画.md",
+      "subpath": "#100件の表示に、なぜ48万行も調べたのか"
+    },
+    {
+      "id": "examples",
+      "x": 0,
+      "y": 839,
+      "width": 462,
+      "height": 232,
+      "type": "text",
+      "color": "4",
+      "text": "## 実装例を比べる\n\n- [[N+1問題#Ruby｜Rails|Rails]] で顧客を一括取得する\n- [[N+1問題#Python｜Django|Django]] で顧客をJOINする\n- [[N+1問題#TypeScript｜Prisma ORM 7|Prisma ORM 7]] で関連を指定する\n\n結果と並び順も確認する。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "start",
+      "toNode": "issue",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "SQLの回数が増える",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e2",
+      "fromNode": "start",
+      "toNode": "slow",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "1回のSQLが遅い",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e3",
+      "fromNode": "lazy",
+      "toNode": "issue",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "各行で個別取得",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e4",
+      "fromNode": "issue",
+      "toNode": "eager",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "顧客をまとめて取得",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e5",
+      "fromNode": "slow",
+      "toNode": "plan",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "遅いSQLを詳しく調べる",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e6",
+      "fromNode": "eager",
+      "toNode": "examples",
+      "fromSide": "left",
+      "toSide": "right",
+      "label": "言語別に見る",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e7",
+      "fromNode": "eager",
+      "toNode": "plan",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "JOIN後も遅い",
+      "toEnd": "arrow"
+    }
+  ]
+}
